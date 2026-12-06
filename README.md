@@ -40,4 +40,20 @@ Playback uses the selected instrument and the tuner's A4 reference.
 The page loads Google Tag Manager container `GTM-WHZ8ZHZS`. Configure the
 container's tags and triggers to send analytics data.
 
-Run the checks with `node --test tests\music-theory.test.js tests\pitch-detector.test.js tests\instrument-player.test.js tests\ear-training.test.js`.
+Tone Finder suggests approximate AI-generated guitar and amp settings, not
+verified original gear. Recommendations and playing tips are in English. A
+successful result is cached in localStorage by song, pickups and tuning; delete
+the corresponding `pitchmate_tone_` entry to request a new suggestion.
+
+To enable Tone Finder, deploy this project to Vercel and set the server-side
+environment variable `GEMINI_API_KEY` (never put the key in frontend code).
+The Vercel function is `api/tone.js`; use a Node.js runtime with `fetch` support.
+When the frontend is served by Vercel, the default `/api/tone` URL works. For
+GitHub Pages or a separate localhost frontend, set `TONE_API_URL` at the top of
+`tone-finder.js` to the full deployed URL, for example
+`https://your-project.vercel.app/api/tone`, and publish the frontend again.
+The API permits browser requests from `https://buhaabea-crypto.github.io` and
+HTTP localhost origins. CORS is not authentication: for a public deployment,
+add appropriate rate limiting or authentication to protect Gemini quota.
+
+Run the checks with `node --test tests\music-theory.test.js tests\pitch-detector.test.js tests\instrument-player.test.js tests\ear-training.test.js tests\tone-finder.test.js tests\tone-finder-ui.test.js`.

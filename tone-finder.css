@@ -1,0 +1,50 @@
+.tone-layout { display: grid; gap: 12px; }
+.tone-form { display: grid; gap: 12px; }
+.tone-form > p, .tone-disclaimer, .tone-tips { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.tone-form fieldset { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.tone-form label, .tone-label { color: var(--muted); font-size: 11px; }
+.tone-form input { width: 100%; padding: 11px; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--control-text); background: var(--control-bg); }
+.tone-form input:focus-visible, .tone-chip:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.tone-examples { display: flex; flex-wrap: wrap; gap: 6px; }
+.tone-chip { padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--text); background: var(--surface); font-size: 11px; }
+.tone-chip:hover { border-color: var(--good); }
+.tone-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tone-selects label { display: grid; gap: 6px; }
+.tone-submit { justify-self: start; }
+.tone-form fieldset:disabled { opacity: .7; }
+.tone-spinner { display: none; width: 12px; height: 12px; margin-right: 8px; vertical-align: middle; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: tone-spin .8s linear infinite; }
+.is-loading .tone-spinner { display: inline-block; }
+.tone-status:not(:empty) { margin: 0; color: var(--good); font-size: 12px; line-height: 1.5; }
+.tone-result { display: grid; gap: 18px; min-width: 0; }
+.tone-result[hidden] { display: none; }
+.tone-result-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tone-result-heading h3 { margin: 0; overflow-wrap: anywhere; font-size: 20px; }
+.tone-badge { padding: 5px 8px; border: 1px solid var(--good); border-radius: 2px; color: var(--good); font-size: 11px; overflow-wrap: anywhere; }
+.tone-context { margin: 0; color: var(--muted); font: 11px var(--font-mono); }
+.tone-result h4 { margin: 0 0 12px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.tone-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.tone-result-grid > div { min-width: 0; padding: 14px; border: 1px solid var(--line); background: var(--surface-strong); }
+.tone-row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: var(--muted); font-size: 12px; }
+.tone-row strong { color: var(--text); font-family: var(--font-mono); font-weight: 400; }
+.tone-meter { margin-top: 12px; }
+.tone-meter-track { height: 5px; background: var(--track); }
+.tone-meter-fill { height: 100%; background: var(--good); }
+.tone-pedalboard { display: flex; align-items: stretch; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+.tone-pedal { display: grid; align-content: start; gap: 7px; flex: 0 0 170px; padding: 12px; border: 1px solid var(--line-strong); border-top: 3px solid var(--pedal-color); background: var(--surface); overflow-wrap: anywhere; }
+.tone-pedal-drive { --pedal-color: #e86f2c; }
+.tone-pedal-mod { --pedal-color: #8c75c7; }
+.tone-pedal-delay { --pedal-color: #468ac7; }
+.tone-pedal-reverb { --pedal-color: #469d8b; }
+.tone-pedal-comp { --pedal-color: #b3933c; }
+.tone-pedal-type { color: var(--pedal-color); font: 10px var(--font-mono); text-transform: uppercase; }
+.tone-pedal strong { font-size: 13px; }
+.tone-pedal p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.tone-arrow { align-self: center; color: var(--muted); }
+.tone-result .button-secondary { justify-self: start; width: auto; }
+@keyframes tone-spin { to { transform: rotate(360deg); } }
+@media (max-width: 520px) {
+  .tone-selects, .tone-result-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tone-spinner { animation: none; }
+}
