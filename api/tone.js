@@ -81,7 +81,7 @@ module.exports = async function handler(req, res) {
     });
     if (!response.ok) {
       console.error("Gemini request failed with status", response.status);
-      return res.status(response.status === 429 ? 429 : 502).json({ error: "Tone provider unavailable" });
+      return res.status(response.status === 429 ? 429 : 502).json({ error: "Tone provider unavailable", providerStatus: response.status });
     }
     const payload = await response.json();
     const content = payload.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("");

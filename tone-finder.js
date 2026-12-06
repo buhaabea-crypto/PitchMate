@@ -15,6 +15,7 @@ const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
       toneEmpty: "Введите исполнителя и название песни.", toneNetwork: "Не удалось получить настройки. Проверьте соединение и попробуйте ещё раз.",
       toneRate: "Сервис сейчас перегружен. Попробуйте позже.", toneInvalid: "Сервис вернул некорректный ответ. Попробуйте ещё раз.",
       toneUnavailable: "Сервис недоступен или не настроен. Проверьте конфигурацию API и попробуйте позже.",
+      toneProviderKey: "Gemini отклонил запрос. Проверьте GEMINI_API_KEY: нужен ключ из Google AI Studio (начинается с AIza), без кавычек и пробелов.",
       toneConfig: "Укажите адрес развёрнутого API в TONE_API_URL.", toneStorage: "Кэш недоступен: результат не будет сохранён.",
       toneEstimate: "Настройки приблизительные и созданы ИИ; советы приведены на английском."
     },
@@ -30,6 +31,7 @@ const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
       toneEmpty: "Enter an artist and song.", toneNetwork: "Could not get settings. Check your connection and try again.",
       toneRate: "The service is busy. Please try again later.", toneInvalid: "The service returned an invalid response. Please try again.",
       toneUnavailable: "The service is unavailable or not configured. Check the API configuration and try again later.",
+      toneProviderKey: "Gemini rejected the request. Check GEMINI_API_KEY: use a Google AI Studio key (starts with AIza), without quotes or spaces.",
       toneConfig: "Set TONE_API_URL to the deployed API address.", toneStorage: "Cache unavailable: this result will not be saved.",
       toneEstimate: "These are approximate AI-generated settings."
     },
@@ -45,6 +47,7 @@ const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
       toneEmpty: "Орындаушы мен ән атауын енгізіңіз.", toneNetwork: "Баптауларды алу мүмкін болмады. Байланысты тексеріп, қайталаңыз.",
       toneRate: "Қызмет бос емес. Кейінірек қайталаңыз.", toneInvalid: "Қызмет қате жауап берді. Қайталап көріңіз.",
       toneUnavailable: "Қызмет қолжетімсіз немесе бапталмаған. API баптауларын тексеріп, кейінірек қайталаңыз.",
+      toneProviderKey: "Gemini сұранысты қабылдамады. GEMINI_API_KEY тексеріңіз: Google AI Studio кілті (AIza-дан басталады), тырнақшасыз және бос орынсыз.",
       toneConfig: "TONE_API_URL ішінде жарияланған API мекенжайын көрсетіңіз.", toneStorage: "Кэш қолжетімсіз: нәтиже сақталмайды.",
       toneEstimate: "Баптаулар ЖИ арқылы шамамен жасалған; кеңестер ағылшын тілінде."
     }
@@ -223,7 +226,14 @@ const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
         signal: controller.signal
       });
       if (!response.ok) {
-        setStatus(response.status === 429 ? "toneRate" : response.status === 503 ? "toneUnavailable" : "toneNetwork");
+        let providerStatus = 0;
+        try {
+          providerStatus = (await response.json()).providerStatus || 0;
+        } catch (error) {
+          console.warn("Tone API error body is not JSON:", error);
+        }
+        setStatus(response.status === 429 ? "toneRate" : response.status === 503 ? "toneUnavailable"
+          : [400, 401, 403].includes(providerStatus) ? "toneProviderKey" : "toneNetwork");
         return;
       }
       let data;
