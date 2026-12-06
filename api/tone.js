@@ -58,6 +58,21 @@ module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Cache-Control", "no-store");
   if (req.method === "OPTIONS") return res.status(204).end();
+  if (req.method === "GET" && req.query && req.query.diag === "1") {
+    const key = (process.env.GEMINI_API_KEY || "").trim();
+    if (!key) return res.status(200).json({ keySet: false });
+    try {
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({ contents: [{ parts: [{ text: "ping" }] }] })
+      });
+      const body = await r.text();
+      return res.status(200).json({ keySet: true, keyLength: key.length, keyPrefix: key.slice(0, 3), status: r.status, body: body.slice(0, 400) });
+    } catch (e) {
+      return res.status(200).json({ keySet: true, error: e.message });
+    }
+  }
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST, OPTIONS");
     return res.status(405).json({ error: "Method not allowed" });
