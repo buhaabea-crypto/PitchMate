@@ -1,5 +1,5 @@
 // Set this to https://YOUR-VERCEL-PROJECT.vercel.app/api/tone when hosting the frontend elsewhere.
-const TONE_API_URL = "https://pitchmate-99zri482g-muhter.vercel.app/api/tone";
+const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
 
 (() => {
   const words = {
