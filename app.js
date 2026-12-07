@@ -363,7 +363,18 @@ function playKeyboardNote(semitone, element) {
 function renderIntervalView(type) {
   if (!intervalViewElement) return;
   if (type === "guitar") {
-	intervalViewElement.innerHTML = `<div class="fretboard"><div class="string"><span class="fret" style="left:25%"></span><span class="fret" style="left:50%"></span><span class="fret-dot" style="left:25%"></span><span class="fret-dot" style="left:50%"></span><span class="fret-label" style="left:25%">1</span><span class="fret-label" style="left:50%">2</span></div><div class="string"></div><div class="string"></div><div class="string"></div><div class="string"></div></div>`;
+	intervalViewElement.innerHTML = `<div class="interval-guitar" aria-hidden="true">
+	  <div class="interval-fret-labels"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+	  <div class="interval-neck">
+	    <span class="interval-fret" style="left:25%"></span><span class="interval-fret" style="left:50%"></span><span class="interval-fret" style="left:75%"></span>
+	    <span class="interval-inlay"></span>
+	    <div class="interval-strings">
+	      <span class="interval-string"></span>
+	      <span class="interval-string"><span class="interval-note" style="left:12.5%"></span><span class="interval-note" style="left:37.5%"></span></span>
+	      <span class="interval-string"></span><span class="interval-string"></span><span class="interval-string"></span><span class="interval-string"></span>
+	    </div>
+	  </div>
+	</div>`;
 	return;
   }
   intervalViewElement.innerHTML = `<div class="interval-piano"><div class="interval-key">D</div><div class="interval-key highlight">E</div><span class="interval-arrow">← 1 полутон →</span><div class="interval-key highlight">F</div><div class="interval-key">G</div></div>`;
