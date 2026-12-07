@@ -29,14 +29,11 @@ class Element {
 }
 
 function setup(fetch) {
-  const ids = ["toneSection", "toneForm", "toneFields", "toneSong", "tonePickups", "toneTuning",
+  const ids = ["toneSection", "toneForm", "toneFields", "toneSong", "tonePickups",
     "toneStatus", "toneResult", "toneSubmitText", "toneResultSong", "toneArchetype", "toneContext",
     "toneGuitar", "toneAmp", "tonePedalboard", "toneTips", "toneCopy"];
   const elements = Object.fromEntries(ids.map((id) => [id, new Element()]));
   elements.tonePickups.value = "Humbuckers";
-  elements.toneTuning.value = "Standard E";
-  const chip = new Element("Oasis - Supersonic");
-  elements.toneSection.querySelectorAll = () => [chip];
   const languageSelect = new Element();
   const translations = { en: {}, ru: {}, kk: {} };
   const storage = new Map();
@@ -50,18 +47,22 @@ function setup(fetch) {
     AbortController, setTimeout, clearTimeout
   };
   vm.runInNewContext(source, context);
-  return { elements, chip, storage, getCopied: () => copied };
+  return { elements, storage, getCopied: () => copied };
 }
 const settle = () => new Promise((resolve) => setImmediate(resolve));
 
-test("example loads once, displays text safely, caches the response and copies settings", async () => {
+test("manual search loads once, displays text safely, caches the response and copies settings", async () => {
   let calls = 0;
   let complete;
-  const ui = setup(() => {
+  const ui = setup((url, options) => {
     calls++;
+    assert.equal(JSON.parse(options.body).tuning, "Standard E");
     return new Promise((resolve) => { complete = resolve; });
   });
-  ui.chip.dispatch("click");
+  ui.elements.toneSong.value = "Oasis - Supersonic";
+  assert.doesNotMatch(ui.elements.toneSection.innerHTML, /tone-examples|tone-chip|toneExamples/);
+  assert.doesNotMatch(ui.elements.toneSection.innerHTML, /id="toneTuning"/);
+  ui.elements.toneForm.dispatch("submit");
   assert.equal(ui.elements.toneFields.disabled, true);
   assert.equal(ui.elements.toneSubmitText.textContent, "Finding tone…");
   complete({ ok: true, json: async () => valid });
@@ -72,7 +73,7 @@ test("example loads once, displays text safely, caches the response and copies s
   assert.equal(ui.storage.size, 1);
   await ui.elements.toneCopy.dispatch("click");
   assert.match(ui.getCopied(), /Drive \(drive\): Low gain/);
-  ui.chip.dispatch("click");
+  ui.elements.toneForm.dispatch("submit");
   await settle();
   assert.equal(calls, 1);
   assert.equal(ui.elements.toneResult.hidden, false);
@@ -85,13 +86,14 @@ test("empty, malformed and failed requests show errors without saving a result",
     : { ok: false, status: 429 });
   ui.elements.toneForm.dispatch("submit");
   assert.equal(ui.elements.toneStatus.textContent, "Enter an artist and song.");
-  ui.chip.dispatch("click");
+  ui.elements.toneSong.value = "Oasis - Supersonic";
+  ui.elements.toneForm.dispatch("submit");
   await settle();
   assert.equal(ui.elements.toneStatus.textContent, "The service returned an invalid response. Please try again.");
   assert.equal(ui.elements.toneResult.hidden, true);
   assert.equal(ui.storage.size, 0);
   mode = "rate";
-  ui.chip.dispatch("click");
+  ui.elements.toneForm.dispatch("submit");
   await settle();
   assert.equal(ui.elements.toneStatus.textContent, "The service is busy. Please try again later.");
   assert.equal(ui.elements.toneFields.disabled, false);

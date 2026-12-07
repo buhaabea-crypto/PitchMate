@@ -2,13 +2,9 @@
 .tone-form { display: grid; gap: 12px; }
 .tone-form > p, .tone-disclaimer, .tone-tips { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .tone-form fieldset { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.tone-form label, .tone-label { color: var(--muted); font-size: 11px; }
+.tone-form label { color: var(--muted); font-size: 11px; }
 .tone-form input { width: 100%; padding: 11px; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--control-text); background: var(--control-bg); }
-.tone-form input:focus-visible, .tone-chip:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
-.tone-examples { display: flex; flex-wrap: wrap; gap: 6px; }
-.tone-chip { padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--text); background: var(--surface); font-size: 11px; }
-.tone-chip:hover { border-color: var(--good); }
-.tone-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tone-form input:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
 .tone-selects label { display: grid; gap: 6px; }
 .tone-submit { justify-self: start; }
 .tone-form fieldset:disabled { opacity: .7; }
@@ -43,7 +39,7 @@
 .tone-result .button-secondary { justify-self: start; width: auto; }
 @keyframes tone-spin { to { transform: rotate(360deg); } }
 @media (max-width: 520px) {
-  .tone-selects, .tone-result-grid { grid-template-columns: 1fr; }
+  .tone-result-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tone-spinner { animation: none; }

@@ -41,7 +41,8 @@ The page loads Google Tag Manager container `GTM-WHZ8ZHZS`. Configure the
 container's tags and triggers to send analytics data.
 
 Tone Finder suggests approximate AI-generated guitar and amp settings, not
-verified original gear. Recommendations and playing tips are in English. A
+verified original gear. It uses Standard E tuning. Recommendations and playing
+tips are in English. A
 successful result is cached in localStorage by song, pickups and tuning; delete
 the corresponding `pitchmate_tone_` entry to request a new suggestion.
 

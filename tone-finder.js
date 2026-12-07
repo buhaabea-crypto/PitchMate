@@ -6,7 +6,7 @@ const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
     ru: {
       toneTitle: "Tone Finder", toneIntro: "Подберите отправную точку для гитарного звука по названию песни.",
       toneSong: "Исполнитель и песня", tonePlaceholder: "Например: Cigarettes After Sex - Apocalypse",
-      toneExamples: "Попробуйте", tonePickups: "Датчики гитары", toneTuning: "Строй",
+      tonePickups: "Датчики гитары", toneTuning: "Строй",
       toneFind: "Подобрать звук", toneLoading: "Подбираем звук…", toneGuitar: "Настройки гитары",
       tonePickup: "Позиция датчика", toneKnob: "Tone", toneVolume: "Volume", toneAmp: "Усилитель",
       toneChannel: "Канал", tonePedals: "Цепь педалей", toneNoPedals: "Педали не нужны",
@@ -22,7 +22,7 @@ const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
     en: {
       toneTitle: "Tone Finder", toneIntro: "Find a starting point for your guitar tone by song.",
       toneSong: "Artist and song", tonePlaceholder: "For example: Cigarettes After Sex - Apocalypse",
-      toneExamples: "Try an example", tonePickups: "Guitar pickups", toneTuning: "Tuning",
+      tonePickups: "Guitar pickups", toneTuning: "Tuning",
       toneFind: "Find tone", toneLoading: "Finding tone…", toneGuitar: "Guitar settings",
       tonePickup: "Pickup position", toneKnob: "Tone", toneVolume: "Volume", toneAmp: "Amplifier",
       toneChannel: "Channel", tonePedals: "Pedalboard", toneNoPedals: "No pedals needed",
@@ -38,7 +38,7 @@ const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
     kk: {
       toneTitle: "Tone Finder", toneIntro: "Ән атауы бойынша гитара дыбысына бастапқы баптаулар табыңыз.",
       toneSong: "Орындаушы және ән", tonePlaceholder: "Мысалы: Cigarettes After Sex - Apocalypse",
-      toneExamples: "Мысалдар", tonePickups: "Гитара датчиктері", toneTuning: "Бұрау",
+      tonePickups: "Гитара датчиктері", toneTuning: "Бұрау",
       toneFind: "Дыбысты табу", toneLoading: "Дыбыс ізделуде…", toneGuitar: "Гитара баптаулары",
       tonePickup: "Датчик орны", toneKnob: "Tone", toneVolume: "Volume", toneAmp: "Күшейткіш",
       toneChannel: "Арна", tonePedals: "Педальдар тізбегі", toneNoPedals: "Педаль қажет емес",
@@ -62,16 +62,8 @@ const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
         <fieldset id="toneFields">
           <label for="toneSong" data-i18n="toneSong"></label>
           <input id="toneSong" type="text" maxlength="200" autocomplete="off" />
-          <span class="tone-label" data-i18n="toneExamples"></span>
-          <div class="tone-examples">
-            <button type="button" class="tone-chip">Oasis - Supersonic</button>
-            <button type="button" class="tone-chip">Slowdive - Alison</button>
-            <button type="button" class="tone-chip">Cigarettes After Sex - K.</button>
-            <button type="button" class="tone-chip">Arctic Monkeys - 505</button>
-          </div>
           <div class="tone-selects">
             <label><span data-i18n="tonePickups"></span><select id="tonePickups"><option>Humbuckers</option><option>Single-coils</option></select></label>
-            <label><span data-i18n="toneTuning"></span><select id="toneTuning"><option>Standard E</option><option>Drop D</option><option>D Standard</option><option>Drop B</option></select></label>
           </div>
           <button type="submit" class="button-primary tone-submit"><span class="tone-spinner" aria-hidden="true"></span><span id="toneSubmitText" data-i18n="toneFind"></span></button>
         </fieldset>
@@ -95,7 +87,6 @@ const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
   const fields = $("toneFields");
   const song = $("toneSong");
   const pickup = $("tonePickups");
-  const tuning = $("toneTuning");
   const status = $("toneStatus");
   const resultElement = $("toneResult");
   let result = null;
@@ -180,7 +171,7 @@ const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
   async function findTone() {
     if (busy) return;
     invalidate();
-    const request = { song: song.value.trim(), pickups: pickup.value, tuning: tuning.value };
+    const request = { song: song.value.trim(), pickups: pickup.value, tuning: "Standard E" };
     if (!ToneSchema.validRequest(request)) {
       setStatus("toneEmpty");
       return;
@@ -273,11 +264,7 @@ const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
     event.preventDefault();
     findTone();
   });
-  section.querySelectorAll(".tone-chip").forEach((chip) => chip.addEventListener("click", () => {
-    song.value = chip.textContent;
-    findTone();
-  }));
-  [song, pickup, tuning].forEach((control) => control.addEventListener(control === song ? "input" : "change", invalidate));
+  [song, pickup].forEach((control) => control.addEventListener(control === song ? "input" : "change", invalidate));
   $("toneCopy").addEventListener("click", async () => {
     try {
       if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
