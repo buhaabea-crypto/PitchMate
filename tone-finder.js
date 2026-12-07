@@ -5,7 +5,7 @@ const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
   const words = {
     ru: {
       toneTitle: "Tone Finder", toneIntro: "Подберите отправную точку для гитарного звука по названию песни.",
-      toneSong: "Исполнитель и песня", tonePlaceholder: "Например: Cigarettes After Sex - Apocalypse",
+      toneSong: "Исполнитель и песня", tonePlaceholder: "Введите исполнителя и название песни",
       tonePickups: "Датчики гитары", toneTuning: "Строй",
       toneFind: "Подобрать звук", toneLoading: "Подбираем звук…", toneGuitar: "Настройки гитары",
       tonePickup: "Позиция датчика", toneKnob: "Tone", toneVolume: "Volume", toneAmp: "Усилитель",
@@ -21,7 +21,7 @@ const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
     },
     en: {
       toneTitle: "Tone Finder", toneIntro: "Find a starting point for your guitar tone by song.",
-      toneSong: "Artist and song", tonePlaceholder: "For example: Cigarettes After Sex - Apocalypse",
+      toneSong: "Artist and song", tonePlaceholder: "Enter an artist and song",
       tonePickups: "Guitar pickups", toneTuning: "Tuning",
       toneFind: "Find tone", toneLoading: "Finding tone…", toneGuitar: "Guitar settings",
       tonePickup: "Pickup position", toneKnob: "Tone", toneVolume: "Volume", toneAmp: "Amplifier",
@@ -37,7 +37,7 @@ const TONE_API_URL = "https://pitchmate-eta.vercel.app/api/tone";
     },
     kk: {
       toneTitle: "Tone Finder", toneIntro: "Ән атауы бойынша гитара дыбысына бастапқы баптаулар табыңыз.",
-      toneSong: "Орындаушы және ән", tonePlaceholder: "Мысалы: Cigarettes After Sex - Apocalypse",
+      toneSong: "Орындаушы және ән", tonePlaceholder: "Орындаушы мен ән атауын енгізіңіз",
       tonePickups: "Гитара датчиктері", toneTuning: "Бұрау",
       toneFind: "Дыбысты табу", toneLoading: "Дыбыс ізделуде…", toneGuitar: "Гитара баптаулары",
       tonePickup: "Датчик орны", toneKnob: "Tone", toneVolume: "Volume", toneAmp: "Күшейткіш",
