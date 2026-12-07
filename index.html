@@ -82,7 +82,8 @@
     .app-shell { width: min(1180px, calc(100% - 40px)); min-height: 100vh; margin: 0 auto; padding: 18px 0 24px; }
     .topbar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
     .brand { display: flex; align-items: center; gap: 11px; min-width: max-content; }
-    .brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--text); background: var(--surface); font-family: "IBM Plex Mono", "JetBrains Mono", monospace; font-size: 15px; font-weight: 700; }
+    .brand-mark { flex: 0 0 40px; width: 40px; height: 55px; }
+    .brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .brand strong { display: block; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
     .brand span { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
     .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
@@ -99,6 +100,9 @@
     .section { display: none; padding-top: 18px; }
     .section.active { display: block; }
     @media (prefers-reduced-motion: no-preference) {
+      .brand-mark { animation: brand-enter .8s ease-out both; }
+      .brand:hover .brand-mark { filter: drop-shadow(0 0 6px rgba(232, 111, 44, .6)); transition: filter .3s ease; }
+      @keyframes brand-enter { from { opacity: 0; transform: translateY(5px) scale(.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
       .section.active { animation: section-enter .35s cubic-bezier(.22, 1, .36, 1) both; }
       @keyframes section-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     }
@@ -286,7 +290,6 @@
       background: #fff;
       box-shadow: 0 4px 20px rgba(28, 25, 23, .04);
     }
-    [data-theme="light"] .brand-mark,
     [data-theme="light"] .nav-button:hover,
     [data-theme="light"] .nav-button.active,
     [data-theme="light"] .theory-tab.active,
@@ -389,7 +392,7 @@
 </head>
 <body>
   <main class="app-shell">
-    <header class="topbar"><div class="brand"><div class="brand-mark">P</div><div><strong>PitchMate</strong><span data-i18n="brandSubtitle">музыкальная лаборатория</span></div></div><nav class="nav" aria-label="Основная навигация"><button class="nav-button active" data-section="tunerSection" data-i18n="navTuner">Тюнер</button><button class="nav-button" data-section="theorySection" data-i18n="navTheory">Теория</button><button class="nav-button" data-section="generatorSection" data-i18n="navChords">Аккорды</button><button class="nav-button" data-section="earSection" data-i18n="earTitle">Развитие слуха</button><button class="nav-button" data-section="toneSection" data-i18n="toneTitle">Tone Finder</button></nav><div class="topbar-actions"><select id="languageSelect" class="language-select" aria-label="Выбор языка"><option value="ru">Русский</option><option value="en">English</option><option value="kk">Қазақша</option></select><button id="themeToggle" class="theme-toggle" type="button" aria-label="Переключить тему">Тема</button></div></header>
+    <header class="topbar"><div class="brand"><div class="brand-mark"><img src="pitchmate-logo.png" alt="" width="128" height="180"></div><div><strong>PitchMate</strong><span data-i18n="brandSubtitle">музыкальная лаборатория</span></div></div><nav class="nav" aria-label="Основная навигация"><button class="nav-button active" data-section="tunerSection" data-i18n="navTuner">Тюнер</button><button class="nav-button" data-section="theorySection" data-i18n="navTheory">Теория</button><button class="nav-button" data-section="generatorSection" data-i18n="navChords">Аккорды</button><button class="nav-button" data-section="earSection" data-i18n="earTitle">Развитие слуха</button><button class="nav-button" data-section="toneSection" data-i18n="toneTitle">Tone Finder</button></nav><div class="topbar-actions"><select id="languageSelect" class="language-select" aria-label="Выбор языка"><option value="ru">Русский</option><option value="en">English</option><option value="kk">Қазақша</option></select><button id="themeToggle" class="theme-toggle" type="button" aria-label="Переключить тему">Тема</button></div></header>
     <section id="tunerSection" class="section active">
       <div class="section-heading"><div><div class="eyebrow">Realtime audio</div><h2 data-i18n="tunerTitle">Хроматический тюнер</h2><p data-i18n="tunerDescription">Поднесите инструмент к микрофону. Стрелка плавно реагирует на отклонение от выбранной ноты.</p></div></div>
       <div class="tuner-grid">
